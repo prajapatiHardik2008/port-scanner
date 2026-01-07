@@ -8,7 +8,8 @@ def port_scanner(port):
     s.settimeout(0.5)
     result = s.connect_ex((TargetIp,port))
     if result == 0:
-        print(f"Port {port} is Open  ")
+        service = socket.getservbyport(port)
+        print(f"Port {port} - {service} is Open  ")
     s.close()
 
 for port in range(1,1025):
